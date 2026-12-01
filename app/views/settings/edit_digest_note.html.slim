@@ -1,0 +1,48 @@
+/ Opened from Settings > Automated messages > Weekly newsletters into the layout's modal frame.
+= turbo_frame_tag :modal do
+  #digest_note_overlay.fixed.inset-0.backdrop-blur-sm.bg-black/30.z-50(data-controller="modal" data-modal-element-id-value="digest_note_overlay")
+    article.modal-dialog.max-w-2xl.mx-auto.mt-16.bg-white.dark:bg-stone-900.rounded-lg
+      / Save reloads the whole page (_top) so the saved note and notice show. Preview opens the
+      / draft in a new tab; "Send me a test" answers with a turbo stream, so the modal stays open.
+      = form_with model: current_unit, url: unit_digest_note_path(current_unit), method: :post,
+                  data: { turbo_frame: "_top" } do |f|
+        header.flex.flex-row.justify-between.border-b.px-6.py-3.text-stone-500
+          .left
+            h1 = t("settings.labels.digest_note")
+
+          .right.flex.flex-row.gap-2.text-stone-500.text-lg
+            = button_tag type: "button", class: "x-close-button flex flex-row items-center block w-6 h-6 -mr-2 rounded hover:bg-stone-100 hover:text-stone-800", data: { action: "modal#close" }, title: "Cancel" do
+              i.fa-regular.fa-times.fa-fw
+
+        section.px-6.py-4.text-sm
+          p.text-stone-600.dark:text-stone-400.mb-2 = t("settings.descriptions.digest_note")
+          = f.rich_text_area :digest_note,
+                             class: "bg-white text-stone-800 w-full border border-stone-400 rounded overflow-auto min-h-40"
+
+          label.flex.items-center.gap-2.mt-3
+            = check_box_tag "keep", "1", current_unit.keep_digest_note?
+            = t("settings.labels.digest_note_keep")
+
+          #digest_note_status.mt-3.text-green-700.dark:text-green-400(role="status")
+
+        footer.px-6.py-3.border-t
+          .flex.flex-col.md:flex-row.gap-2.justify-between.text-sm
+            .flex.flex-col.md:flex-row.gap-2
+              = button_tag t("settings.buttons.digest_preview"),
+                           type: "submit",
+                           formaction: unit_digest_preview_path(current_unit),
+                           formtarget: "_blank",
+                           data: { turbo: false },
+                           class: "block w-full md:w-fit px-4 py-3 md:py-2 border border-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 rounded cursor-pointer font-medium"
+              = button_tag t("settings.buttons.digest_test_send"),
+                           type: "submit",
+                           formaction: unit_member_test_communications_path(current_unit, current_member, message_type: "digest"),
+                           class: "block w-full md:w-fit px-4 py-3 md:py-2 border border-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 rounded cursor-pointer font-medium"
+
+            .flex.flex-col.md:flex-row.gap-2
+              = button_tag t("global.cancel", default: "Cancel"),
+                           type: "button",
+                           class: "block w-full md:w-fit px-4 py-3 md:py-2 bg-stone-200 hover:bg-stone-300 rounded cursor-pointer font-medium",
+                           data: { action: "click->modal#close" }
+              = f.submit t("global.save_changes"),
+                         class: "text-white font-medium inline-block w-full md:w-fit px-4 py-3 md:py-2 bg-brand-500 hover:bg-brand-600 rounded cursor-pointer"

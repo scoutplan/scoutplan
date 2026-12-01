@@ -27,16 +27,20 @@ article#digest_settings.py-4.switch-toggle-container.border.border-stone-400.rou
                       ampm: true },
                     class: "w-full rounded text-stone-800 border-stone-400")
 
-    .mt-4
-      = f.label :digest_note, t("settings.labels.digest_note"), class: "block font-bold mb-1"
-      p.text-sm.text-stone-600.dark:text-stone-400.mb-2 = t("settings.descriptions.digest_note")
-      = f.rich_text_area :digest_note,
-                         class: "bg-white text-stone-800 w-full border border-stone-400 rounded overflow-auto min-h-32"
+    #digest_note_panel.mt-4
+      .block.font-bold.mb-1 = t("settings.labels.digest_note")
+      - if current_unit.digest_note.present?
+        .border.border-stone-300.dark:border-stone-600.rounded.p-3.bg-stone-50.dark:bg-stone-800.text-sm
+          = current_unit.digest_note
+        p.text-sm.text-stone-600.dark:text-stone-400.mt-1
+          = t(current_unit.keep_digest_note? ? "settings.descriptions.digest_note_kept" : "settings.descriptions.digest_note_once")
+      - else
+        p.text-sm.text-stone-600.dark:text-stone-400 = t("settings.descriptions.digest_note_none")
 
-      label.flex.items-center.gap-2.mt-2.text-sm
-        = hidden_field_tag "settings[communication][digest_note_keep]", "false", id: nil
-        = check_box_tag "settings[communication][digest_note_keep]", "true", current_unit.keep_digest_note?
-        = t("settings.labels.digest_note_keep")
+      = link_to t(current_unit.digest_note.present? ? "settings.buttons.digest_note_change" : "settings.buttons.digest_note_add"),
+                unit_edit_digest_note_path(current_unit),
+                data: { turbo_frame: "modal" },
+                class: "inline-block mt-2 rounded font-semibold border border-stone-400 px-4 py-2 hover:bg-stone-100 dark:hover:bg-stone-800"
 
     .flex.flex-col.md:flex-row.gap-2.mt-4
       = link_to t("settings.buttons.digest_preview"), unit_digest_preview_path(current_unit),

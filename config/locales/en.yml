@@ -797,6 +797,8 @@ en:
         stripe_dashboard: "Visit Stripe Dashboard"
         pending:          "Pending"  
     buttons:
+      digest_note_add:    "Add a note"
+      digest_note_change: "Change note"
       digest_preview:   "Preview newsletter"
       digest_test_send: "Send me a test"
       save:           "Save Settings"
@@ -805,7 +807,10 @@ en:
       back:           "Back to unit setup"
 
     descriptions:
-      digest_note:    "Optional. Appears at the top of the next newsletter, then clears after it sends. Save your changes before previewing or sending a test."
+      digest_note:        "Appears at the top of the next newsletter, then clears after it sends. Preview and test sends use what you've typed, even before you save."
+      digest_note_none:   "No note for the next newsletter."
+      digest_note_once:   "Appears in the next newsletter only."
+      digest_note_kept:   "Appears in every newsletter until you change it."
       event_reminders: "Send an email and text message about 12 hours before an event starts"
       event_reminders_details: "Reminders are sent between 9 am and 6 pm on the day of or the day before an event starts, depending on start time."
       digest:         "Send a weekly message with the coming week's schedule, news, and RSVPs."
@@ -828,6 +833,7 @@ en:
       event_organizer_digest: "text-cyan-500"
 
     labels:
+      digest_note_draft: "DRAFT"
       digest_note:      "Note for the next newsletter"
       digest_note_keep: "Keep this note in future newsletters"
       event_reminders: "Send event reminders"
@@ -858,6 +864,7 @@ en:
       event_organizer_digest: "Event organizer roundups"
 
     notices:
+      digest_note_saved: "Newsletter note saved"
       digest_test_sent: "Test newsletter sent to %{email}"
       update_success: "Your unit profile has been updated"
 

@@ -64,6 +64,15 @@ class Unit < ApplicationRecord
     digest_note.present? ? digest_note.to_s : nil
   end
 
+  # HTML for a preview or test send. With +draft+ (unsaved editor contents, possibly blank) it
+  # renders that instead of the saved note, sanitized the same way Action Text renders it.
+  def digest_note_preview_html(draft = nil)
+    return digest_note_html if draft.nil?
+
+    note = ActionText::RichText.new(body: draft)
+    note.present? ? note.to_s : nil
+  end
+
   def keep_digest_note?
     settings(:communication).digest_note_keep.to_s == "true"
   end

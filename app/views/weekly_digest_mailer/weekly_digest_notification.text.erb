@@ -1,7 +1,8 @@
 
 <% rsvp_service = RsvpService.new(@recipient) %>This week at <%= @unit.name %>:
 <% if @digest_note_html.present? %>
-<%= raw ActionText::Content.new(@digest_note_html).to_plain_text %>
+<% if @digest_note_draft %>[<%= t("settings.labels.digest_note_draft") %>]
+<% end %><%= raw ActionText::Content.new(@digest_note_html).to_plain_text %>
 
 <% end %>
 <% @this_week_events.each do |event| rsvp_service.event = event %>

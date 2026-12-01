@@ -24,6 +24,7 @@ class WeeklyDigestMailer < ApplicationMailer
     @coming_up_events   = unit.events.published.coming_up
     @further_out_events = unit.events.published.further_out.rsvp_required
     @digest_note_html   = params[:digest_note_html]
+    @digest_note_draft  = params[:digest_note_draft]
   end
   # rubocop:enable Metrics/AbcSize
 

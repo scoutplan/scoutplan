@@ -51,6 +51,14 @@ RSpec.describe WeeklyDigestMailer, type: :mailer do
       expect(mail.text_part.body.decoded).to include("Popcorn orders due Friday")
     end
 
+    it "marks a draft note" do
+      mail = WeeklyDigestMailer.with(recipient: @member, unit: @unit, digest_note_draft: true,
+                                     digest_note_html: "<div>Unsaved wording</div>")
+                               .weekly_digest_notification
+      expect(mail.html_part.body.decoded).to include("DRAFT")
+      expect(mail.text_part.body.decoded).to include("[DRAFT]")
+    end
+
     it "renders as before when there's no note" do
       mail = WeeklyDigestMailer.with(recipient: @member, unit: @unit).weekly_digest_notification
       expect(mail.html_part.body.decoded).not_to include("border-left: 4px solid")

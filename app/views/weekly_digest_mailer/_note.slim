@@ -2,4 +2,9 @@
 table(width="100%" cellpadding=0 cellspacing=0 style="margin: 1.5em 0;")
   tr
     td(style="padding: 16px 20px; background-color: #f5f5f4; border-left: 4px solid #000; font-size: 16px; line-height: 1.5;")
+      - if @digest_note_draft
+        / Preview or test of an unsaved note
+        p(style="margin: 0 0 8px;")
+          span(style="display: inline-block; padding: 2px 8px; border-radius: 9999px; background-color: #f59e0b; color: #fff; font-size: 12px; font-weight: bold; letter-spacing: 0.05em;")
+            = t("settings.labels.digest_note_draft")
       == @digest_note_html
