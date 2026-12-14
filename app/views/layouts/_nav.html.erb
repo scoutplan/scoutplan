@@ -1,4 +1,9 @@
-<% cache current_member do %>
+<%# The key has to change whenever anything the sidebar shows does. Keyed on the membership alone,
+    a sidebar cached before a Flipper switch, a permission or the unit changed kept being served. %>
+<% nav_flags = %i[inbox planner messages].map { |flag| Flipper.enabled?(flag, current_member) } %>
+<% nav_unread = nav_flags.first ? current_member.notifications.unread.count : 0 %>
+<% cache [current_member, current_unit, nav_flags, nav_unread, policy(:message).new?,
+          current_unit.documents.any?] do %>
   <nav class="text-brand-700 relative h-full w-full text-sm mt-3">
     <div class="flex flex-col justify-between h-full">
       <div class="top">
