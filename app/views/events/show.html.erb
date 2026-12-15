@@ -7,6 +7,7 @@
     own guard here, which would drift the moment one is added. %>
 <% rail = capture do %>
   <%= render partial: "events/partials/show/rsvp", locals: { event: @event } %>
+  <%= render partial: "events/partials/show/whos_going", locals: { event: @event } %>
   <%= render partial: "events/partials/show/costs" %>
   <%= render partial: "events/partials/show/organize", locals: { event: @event } %>
   <%= render partial: "events/partials/show/contact" %>

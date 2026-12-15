@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_14_120000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_15_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "unaccent"
@@ -727,6 +727,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_14_120000) do
     t.string "slug"
     t.string "status", default: "active"
     t.boolean "public_calendar", default: false
+    t.boolean "show_attendees", default: false, null: false
   end
 
   create_table "user_relationships", force: :cascade do |t|

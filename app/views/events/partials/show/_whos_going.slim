@@ -1,0 +1,28 @@
+/ Names of members going, for units that turn on "Who's Going" in Settings > Policies.
+/ Only confirmed (accepted) RSVPs are listed: a youth's own RSVP shows once a parent approves it,
+/ and declines and non-responses stay on the organizer-only Event Dashboard.
+- return unless current_unit.show_attendees?
+- return unless current_member
+- return unless event.requires_rsvp?
+- return if event.cancelled?
+- going = event.event_rsvps.accepted.includes(unit_membership: :user).map(&:unit_membership)
+- adults, youth = going.partition(&:adult?).map { |group| group.sort_by { |m| [m.display_first_name.to_s.downcase, m.last_name.to_s.downcase] } }
+
+article#whos_going.p-4.bg-stone-100.border.border-stone-200.rounded
+  header.mb-3
+    h3.font-bold
+      i.fa-light.fa-users.fa-fw.mr-2
+      = "Who's Going"
+      span.ml-1.text-stone-500.font-normal = "(#{going.size})"
+
+  - if going.empty?
+    p.text-sm.text-stone-500 No one has said they're going yet.
+  - else
+    - [["Adults", adults], ["Youth", youth]].each do |label, members|
+      - next if members.empty?
+      .mb-2
+        h4.text-xs.font-bold.uppercase.tracking-wider.text-stone-500.mb-1
+          = "#{label} (#{members.size})"
+        ul.text-sm
+          - members.each do |member|
+            li = member.short_display_name
