@@ -245,6 +245,10 @@ Rails.application.routes.draw do
     match "settings/digest_preview", to: "settings#digest_preview", as: "digest_preview", via: %i[get post]
     get "settings/digest_note/edit", to: "settings#edit_digest_note", as: "edit_digest_note"
     post "settings/digest_note", to: "settings#update_digest_note", as: "digest_note"
+    get "settings/member_tags", to: "member_tags#index", as: "member_tags"
+    post "settings/member_tags", to: "member_tags#create"
+    patch "settings/member_tags/rename", to: "member_tags#rename", as: "rename_member_tag"
+    delete "settings/member_tags/remove", to: "member_tags#remove", as: "remove_member_tag"
     get "settings/:category", to: "settings#edit", as: "setting"
 
     # redirect the old /events path. We can probably get rid of this

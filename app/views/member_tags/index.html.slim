@@ -1,0 +1,47 @@
+= turbo_frame_tag "main"
+  .mx-auto.max-w-xl.px-2.pb-8
+    header.mb-6.mt-4
+      = render partial: "settings/back_to_settings"
+      h1.font-bold.text-4xl.mb-1 Member Tags
+      .text-sm.font-bold.uppercase.tracking-wider
+        = current_unit.name
+
+    = render partial: "layouts/flash"
+
+    p.mb-4.text-stone-600
+      | Use tags for patrols, dens, or any group of members. Keep the list here, then pick tags from it when you edit a member.
+        On the Members page you can show one tag's members or group everyone by tag.
+
+    = form_with url: unit_member_tags_path(current_unit), method: :post, class: "flex flex-row gap-2 mb-6", data: { turbo_frame: "_top" } do
+      = text_field_tag :name, nil, placeholder: "New tag, e.g. Eagle Patrol", required: true, autocomplete: "off",
+                       class: "grow rounded border border-stone-300 px-3 py-2 text-sm"
+      = submit_tag "Add tag", class: "rounded font-bold bg-lime-600 hover:bg-lime-700 text-white px-4 py-2 text-sm cursor-pointer"
+
+    - if @tag_names.empty?
+      p.text-stone-500 No tags yet.
+    - else
+      ul#member_tag_list.divide-y.border.border-stone-200.rounded
+        - @tag_names.each do |name|
+          - colors = colors_from_string(name)
+          - count = @counts.fetch(name.downcase, 0)
+          li.member-tag-row.p-3.flex.flex-col.sm:flex-row.sm:items-center.gap-2
+            .grow
+              span.inline-block.rounded.px-2.py-1.text-sm.font-medium(style="background-color: #{colors[100]}; color: #{colors[800]};")
+                = name
+              span.ml-2.text-sm.text-stone-500 = pluralize(count, "member")
+
+            = form_with url: unit_rename_member_tag_path(current_unit), method: :patch, class: "flex flex-row gap-1", data: { turbo_frame: "_top" } do
+              = hidden_field_tag :from, name, id: nil
+              = text_field_tag :to, name, id: nil, required: true, autocomplete: "off", "aria-label": "New name for #{name}",
+                               class: "w-40 rounded border border-stone-300 px-2 py-1 text-sm"
+              = submit_tag "Rename", class: "rounded border border-stone-300 px-2 py-1 text-sm hover:bg-stone-100 cursor-pointer"
+
+            = form_with url: unit_remove_member_tag_path(current_unit), method: :delete, data: { turbo_frame: "_top", turbo_confirm: "Remove \"#{name}\" from the list and from #{pluralize(count, 'member')}?" } do
+              = hidden_field_tag :name, name, id: nil
+              = submit_tag "Remove", class: "rounded border border-rose-300 text-rose-700 px-2 py-1 text-sm hover:bg-rose-50 cursor-pointer"
+
+      p.mt-3.text-xs.text-stone-500
+        | To fix a misspelled tag, rename it to the correct name. If that tag already exists, the two are combined.
+
+  javascript:
+    document.title = "Member Tags · #{current_unit.name}"
