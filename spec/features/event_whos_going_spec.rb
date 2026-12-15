@@ -49,6 +49,29 @@ describe "Who's Going on the event page", type: :feature do
       end
     end
 
+    it "lists who's going under each time slot" do
+      Time.use_zone(unit.time_zone) do
+        day = 3.days.from_now.to_date
+        morning = event.event_shifts.create!(starts_at: Time.zone.local(day.year, day.month, day.day, 8),
+          ends_at: Time.zone.local(day.year, day.month, day.day, 11))
+        afternoon = event.event_shifts.create!(starts_at: Time.zone.local(day.year, day.month, day.day, 15),
+          ends_at: Time.zone.local(day.year, day.month, day.day, 17))
+        event.event_rsvps.joins(unit_membership: :user).find_by(users: {first_name: "Ada"})
+          .update!(event_shift_ids: [morning.id, afternoon.id])
+        event.event_rsvps.joins(unit_membership: :user).find_by(users: {first_name: "Sam"})
+          .update!(event_shift_ids: [afternoon.id])
+      end
+
+      visit unit_event_path(unit, event)
+
+      groups = all("#whos_going .whos-going-group")
+      expect(groups.map { |g| g.find("h4").text }).to eq(["8–11 AM", "3–5 PM"])
+      expect(groups[0]).to have_content("Ada L.")
+      expect(groups[0]).not_to have_content("Sam S.")
+      expect(groups[1]).to have_content("Ada L.")
+      expect(groups[1]).to have_content("Sam S.")
+    end
+
     it "leaves out declines and RSVPs still waiting for a parent's approval" do
       visit unit_event_path(unit, event)
 
