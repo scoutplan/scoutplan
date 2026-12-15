@@ -12,5 +12,5 @@ section.mt-8#event_time_slots
   ul.divide-y.divide-stone-200.dark:divide-stone-700.border.border-stone-200.dark:border-stone-700.rounded
     - event.shifts.each do |shift|
       li.px-4.py-2.flex.flex-col.md:flex-row.md:items-center.md:justify-between.gap-1
-        span.font-medium = shift.display_name
+        span.font-medium.whitespace-nowrap.shrink-0 = shift.display_name
         = render partial: "event_shifts/headcount_status", locals: { shift: shift }

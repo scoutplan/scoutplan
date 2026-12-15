@@ -10,7 +10,7 @@
   <div class="mb-3 rounded border border-stone-200 dark:border-stone-700 text-sm">
     <% @event.shifts.each do |shift| %>
       <div class="px-3 py-1.5 flex flex-col md:flex-row md:justify-between gap-1">
-        <span class="font-medium"><%= shift.display_name %></span>
+        <span class="font-medium whitespace-nowrap shrink-0"><%= shift.display_name %></span>
         <%= render partial: "event_shifts/headcount_status", locals: { shift: shift } %>
       </div>
     <% end %>
