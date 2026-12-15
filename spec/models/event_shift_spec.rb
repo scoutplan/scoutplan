@@ -67,9 +67,9 @@ RSpec.describe EventShift, type: :model do
     end
 
     it "doesn't count a youth's own sign-up until a parent approves it" do
-      youth = FactoryBot.create(:unit_membership, unit: unit, member_type: "youth")
-      EventRsvp.create!(event: event, unit_membership: youth, respondent: youth,
-                        response: "accepted", event_shift_ids: [shift.id])
+      # A youth answering for themselves is saved as accepted_pending (EventRsvp#enforce_approval_policy).
+      pending = rsvp("youth")
+      pending.update_column(:response, "accepted_pending")
 
       expect(shift.youth_headcount).to eq(0)
       expect(shift.youth_needed).to eq(2)
