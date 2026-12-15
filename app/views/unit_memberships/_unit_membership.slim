@@ -17,6 +17,13 @@ li.text-sm.member.search-wrapper(class="#{row_classes}")
 
         = unit_membership.full_display_name
 
+      - if unit_membership.tags.any?
+        .flex.flex-row.flex-wrap.gap-1.text-xs.font-medium
+          - unit_membership.tags.sort_by { |tag| tag.name.downcase }.each do |tag|
+            - colors = colors_from_string(tag.name)
+            span.member-tag.inline-block.whitespace-nowrap.rounded.px-1.5.py-0.5(style="background-color: #{colors[100]}; color: #{colors[800]};")
+              = tag.name
+
       - if unit_membership.roster_display_email?
         p.text-stone-500
           i.fa-light.fa-envelope.fa-fw.mr-1

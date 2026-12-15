@@ -1,0 +1,32 @@
+<%# Tag controls for the Members page: show one tag's members, or group members by tag.
+    Hidden until the unit has tagged someone. %>
+<% if @unit_tag_names.any? %>
+  <% chip = "inline-block whitespace-nowrap rounded-md px-2 py-1 border" %>
+  <nav id="member_tag_filters" class="flex flex-row flex-wrap items-center gap-1 mt-4 text-xs font-medium" aria-label="Filter members by tag">
+    <span class="text-stone-500 mr-1"><i class="fa-light fa-tag fa-fw"></i> Tags:</span>
+
+    <%= link_to "All",
+          unit_members_path(current_unit, group: (@group_by_tag ? "tag" : nil)),
+          class: "#{chip} #{@tag_filter ? 'border-stone-200 text-stone-600 hover:bg-stone-100' : 'border-stone-800 bg-stone-800 text-white'}",
+          aria: { current: (@tag_filter ? nil : "true") },
+          data: { turbo_action: "advance" } %>
+
+    <% @unit_tag_names.each do |name| %>
+      <% colors = colors_from_string(name) %>
+      <% active = name == @tag_filter %>
+      <%= link_to unit_members_path(current_unit, tag: name, group: (@group_by_tag ? "tag" : nil)),
+            class: "#{chip} #{active ? 'border-stone-800 ring-2 ring-stone-800' : 'border-transparent'}",
+            style: "background-color: #{colors[100]}; color: #{colors[800]};",
+            aria: { current: (active ? "true" : nil) },
+            data: { turbo_action: "advance" } do %>
+        <%= name %> <span class="opacity-70">(<%= @tag_counts.fetch(name, 0) %>)</span>
+      <% end %>
+    <% end %>
+
+    <span class="mx-1 text-stone-300">|</span>
+    <%= link_to (@group_by_tag ? "Sort A–Z" : "Group by tag"),
+          unit_members_path(current_unit, tag: @tag_filter, group: (@group_by_tag ? nil : "tag")),
+          class: "#{chip} border-stone-200 text-stone-600 hover:bg-stone-100",
+          data: { turbo_action: "advance" } %>
+  </nav>
+<% end %>
