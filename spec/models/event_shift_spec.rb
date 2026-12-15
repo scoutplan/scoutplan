@@ -56,10 +56,23 @@ RSpec.describe EventShift, type: :model do
     end
     let(:other_shift) { event.event_shifts.create!(starts_at: local("2026-12-19 11:00")) }
 
+    # An admin responds for everyone: a youth answering for themselves is held as
+    # "accepted_pending" until a parent approves, and pending sign-ups don't count.
+    let(:leader) { FactoryBot.create(:member, :admin, unit: unit) }
+
     def rsvp(member_type, response: "accepted", shift_ids: [shift.id])
       member = FactoryBot.create(:unit_membership, unit: unit, member_type: member_type)
-      EventRsvp.create!(event: event, unit_membership: member, respondent: member,
+      EventRsvp.create!(event: event, unit_membership: member, respondent: leader,
                         response: response, event_shift_ids: shift_ids)
+    end
+
+    it "doesn't count a youth's own sign-up until a parent approves it" do
+      youth = FactoryBot.create(:unit_membership, unit: unit, member_type: "youth")
+      EventRsvp.create!(event: event, unit_membership: youth, respondent: youth,
+                        response: "accepted", event_shift_ids: [shift.id])
+
+      expect(shift.youth_headcount).to eq(0)
+      expect(shift.youth_needed).to eq(2)
     end
 
     it "counts only accepted adults and youth signed up for this slot" do
