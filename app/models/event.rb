@@ -29,7 +29,7 @@ class Event < ApplicationRecord
   has_many :event_locations, inverse_of: :event, dependent: :destroy
   has_many :event_organizers, dependent: :destroy
   has_many :event_rsvps, dependent: :destroy
-  has_many :event_shifts, dependent: :destroy
+  has_many :event_shifts, -> { chronological }, dependent: :destroy, inverse_of: :event
   has_many :locations, as: :locatable, dependent: :destroy
   has_many :locations, through: :event_locations
   has_many :noticed_events, as: :record, dependent: :destroy, class_name: "Noticed::Event"
@@ -58,7 +58,9 @@ class Event < ApplicationRecord
   # roles arrive as blanks; without this they would create empty rows
   accepts_nested_attributes_for :event_locations, allow_destroy: true,
     reject_if: ->(attrs) { attrs[:location_id].blank? && attrs[:id].blank? }
-  accepts_nested_attributes_for :event_shifts, allow_destroy: true
+  # A new time slot row left completely blank on the form is ignored rather than failing validation.
+  accepts_nested_attributes_for :event_shifts, allow_destroy: true,
+                                               reject_if: ->(attrs) { attrs["id"].blank? && attrs["name"].blank? && attrs["starts_at"].blank? }
   # accepts_nested_attributes_for :event_organizers, allow_destroy: true
 
   accepts_through_attributes_for :event_organizers, joining: :unit_membership, key: :id
@@ -434,6 +436,11 @@ class Event < ApplicationRecord
     return true unless min_headcount_youth
 
     event_rsvps.accepted.youth.count >= min_headcount_youth
+  end
+
+  # Time slots that have a minimum headcount they haven't reached yet.
+  def understaffed_shifts
+    event_shifts.select { |shift| shift.requires_headcount? && !shift.headcount_met? }
   end
 
   def headcount_met?

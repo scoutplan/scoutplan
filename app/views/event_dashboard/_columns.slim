@@ -11,7 +11,9 @@ section.w-full.grid.grid-cols-1.lg:grid-cols-9.gap-px.overflow-y-scroll.md:overf
     ol#rsvps_accepted.p-4.divide-y.dark:divide-stone-700(data-controller="sorted-list")
       - if @event.shifts.any?
         - @event.shifts.each do |shift|
-          li.font-bold.text-2xl.pt-8.px-2.text-green-800 = shift.name
+          li.pt-8.px-2
+            .font-bold.text-2xl.text-green-800 = shift.display_name
+            = render partial: "event_shifts/headcount_status", locals: { shift: shift }
           = render partial: "rsvp", collection: shift.accepted_rsvps
       - else
         = render partial: "rsvp", collection: @event_dashboard.acceptances

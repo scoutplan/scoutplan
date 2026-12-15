@@ -6,6 +6,17 @@
     notes = rsvps.map(&:note).uniq.compact.join(", ")
 %>
 
+<% if @event.shifts? && @event.shifts.any?(&:requires_headcount?) %>
+  <div class="mb-3 rounded border border-stone-200 dark:border-stone-700 text-sm">
+    <% @event.shifts.each do |shift| %>
+      <div class="px-3 py-1.5 flex flex-col md:flex-row md:justify-between gap-1">
+        <span class="font-medium"><%= shift.display_name %></span>
+        <%= render partial: "event_shifts/headcount_status", locals: { shift: shift } %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
 <ul class="space-y-1">
   <% family.each_with_index do |family_member, index| %>
     <% existing_rsvp = event.rsvps.find_by(unit_membership: family_member) %>
@@ -29,7 +40,7 @@
             <% @event.shifts.each do |shift| %>
               <div class="py-1 ml-1 text-sm">
                 <%= render partial: "components/switch", locals: { checked: existing_rsvp&.event_shift_ids&.include?(shift.id),
-                                                                   label: shift.name,
+                                                                   label: shift.display_name,
                                                                    object_name: "event[members][#{family_member.id}][shifts][#{shift.id}]",
                                                                    method: "response",
                                                                    checked_value: "accepted",

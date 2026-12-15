@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_09_07_140000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_14_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "unaccent"
@@ -267,6 +267,10 @@ ActiveRecord::Schema[8.2].define(version: 2026_09_07_140000) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.integer "min_headcount_adult"
+    t.integer "min_headcount_youth"
   end
 
   create_table "events", force: :cascade do |t|

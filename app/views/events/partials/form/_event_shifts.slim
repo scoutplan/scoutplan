@@ -19,16 +19,25 @@ section.pt-2.pt-4.border-t.mt-4
                    data: { action: "event-shift#renameEventShifts" } do
         = "Rename"
 
+    - show_headcount = Flipper.enabled?(:headcount_limit, current_unit)
     .event-shift-fields.mt-4
-      ul.text-sm#existing_event_shifts(data-event-shift-target="list")
-        = render @event.event_shifts
+      p.text-sm.text-stone-500.mb-2
+        | Members can sign up for any or all slots.
+        - if show_headcount
+          |  Minimums are optional: leave them blank for no minimum.
 
-      = button_tag class: "mt-4", type: "button", data: { action: "event-shift#addOption" } do
+      ul.text-sm#existing_event_shifts(data-event-shift-target="list")
+        - @event.event_shifts.each_with_index do |event_shift, index|
+          = render partial: "event_shifts/event_shift",
+                   locals: { event_shift: event_shift, event_shift_counter: index, show_headcount: show_headcount }
+
+      = button_tag class: "mt-2", type: "button",
+                   data: { action: "event-shift#addOption", event_shift_headcount_param: show_headcount } do
         i.fa-layers.fa-fw.mr-1
           i.fa-solid.fa-circle.text-white.group-hover:text-brand-500(data-fa-transform="grow-3")
           i.fa-regular.fa-plus.text-brand-500.group-hover:text-white
 
-        = "Add an option"
+        = "Add a time slot"
 
 css:
   .event-shift-fields {

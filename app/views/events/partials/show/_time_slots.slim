@@ -1,0 +1,16 @@
+/ Time slots on the event page, with each slot's headcount status (visible to everyone, so
+/ families can see where help is needed). locals: event
+- return unless event.shifts?
+
+section.mt-8#event_time_slots
+  h3.font-bold.text-lg.mb-2 = (event.shift_name.presence || "Time slots").to_s.humanize
+  - if event.understaffed_shifts.any?
+    p.text-sm.text-amber-800.dark:text-amber-400.mb-2
+      i.fa-solid.fa-exclamation-triangle.mr-2
+      | Some time slots still need people. RSVP and pick a slot to help out!
+
+  ul.divide-y.divide-stone-200.dark:divide-stone-700.border.border-stone-200.dark:border-stone-700.rounded
+    - event.shifts.each do |shift|
+      li.px-4.py-2.flex.flex-col.md:flex-row.md:items-center.md:justify-between.gap-1
+        span.font-medium = shift.display_name
+        = render partial: "event_shifts/headcount_status", locals: { shift: shift }
