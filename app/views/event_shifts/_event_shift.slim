@@ -1,14 +1,47 @@
-li.event-shift-item.inline-block.group.bg-brand-100.hover:bg-brand-200.text-brand-900.rounded.mr-1.cursor-default(data-controller="")
-  .flex.flex-row.items-center.gap-2.pl-3.pr-px.py-1.font-medium
-    .cursor-text.event-shift-display-name(data-action="click->event-shift#renameOption")
-      = event_shift.name
+/ One editable time slot row on the event form. Rendered for existing slots and, via
+/ EventShiftsController#create, for slots added with "Add a time slot".
+- show_headcount = local_assigns.fetch(:show_headcount, true)
+- prefix = "event[event_shifts_attributes][#{event_shift_counter}]"
+- field_class = "text-sm w-full border border-paper-400 dark:border-stone-700 rounded bg-white dark:bg-black p-1.5 placeholder-stone-400"
+- label_class = "block text-xs text-stone-500 mb-1"
+- dom_key = "#{event_shift.id || 'new'}_#{event_shift_counter}"
 
-    = button_tag class: "p-px text-brand-600 group-hover:text-brand-950 hover:bg-brand-300 w-7 rounded text-sm",
-                 type: "button",
-                 title: "Remove this option",
-                 data: { action: "event-shift#removeOption" } do
-      i.fa-regular.fa-times
+li.event-shift-item.border.border-stone-300.dark:border-stone-700.rounded.p-3.mb-2
+  .grid.grid-cols-2.md:grid-cols-12.gap-2.items-end
+    .col-span-2.md:col-span-3
+      = label_tag "event_shift_name_#{dom_key}", "Name (optional)", class: label_class
+      = text_field_tag "#{prefix}[name]", event_shift.name,
+                       id: "event_shift_name_#{dom_key}", class: "#{field_class} event-shift-name",
+                       placeholder: "e.g. Setup", autocomplete: "off"
 
-  = hidden_field :event, "event_shifts_attributes[#{event_shift_counter}][id]", value: event_shift.id, class: "event-shift-id"
-  = hidden_field :event, "event_shifts_attributes[#{event_shift_counter}][name]", value: event_shift.name, class: "event-shift-name"
-  = hidden_field :event, "event_shifts_attributes[#{event_shift_counter}][_destroy]", value: false, class: "event-shift-destroy"
+    .md:col-span-3
+      = label_tag "event_shift_starts_at_#{dom_key}", "Starts", class: label_class
+      = datetime_local_field_tag "#{prefix}[starts_at]", event_shift.starts_at&.strftime("%Y-%m-%dT%H:%M"),
+                                 id: "event_shift_starts_at_#{dom_key}", class: "#{field_class} event-shift-starts-at"
+
+    .md:col-span-3
+      = label_tag "event_shift_ends_at_#{dom_key}", "Ends", class: label_class
+      = datetime_local_field_tag "#{prefix}[ends_at]", event_shift.ends_at&.strftime("%Y-%m-%dT%H:%M"),
+                                 id: "event_shift_ends_at_#{dom_key}", class: "#{field_class} event-shift-ends-at"
+
+    - if show_headcount
+      div
+        = label_tag "event_shift_min_adult_#{dom_key}", "Min adults", class: label_class
+        = number_field_tag "#{prefix}[min_headcount_adult]", event_shift.min_headcount_adult,
+                           id: "event_shift_min_adult_#{dom_key}", class: field_class, min: 0, placeholder: "–"
+
+      div
+        = label_tag "event_shift_min_youth_#{dom_key}", "Min youth", class: label_class
+        = number_field_tag "#{prefix}[min_headcount_youth]", event_shift.min_headcount_youth,
+                           id: "event_shift_min_youth_#{dom_key}", class: field_class, min: 0, placeholder: "–"
+
+    .flex.justify-end(class="#{show_headcount ? '' : 'md:col-span-3'}")
+      = button_tag class: "p-1.5 text-stone-500 hover:text-red-700 hover:bg-stone-100 dark:hover:bg-stone-800 rounded text-sm",
+                   type: "button",
+                   title: "Remove this time slot",
+                   data: { action: "event-shift#removeOption" } do
+        i.fa-regular.fa-trash-can.fa-fw
+        span.sr-only Remove
+
+  = hidden_field_tag "#{prefix}[id]", event_shift.id, id: nil, class: "event-shift-id" if event_shift.persisted?
+  = hidden_field_tag "#{prefix}[_destroy]", "false", id: nil, class: "event-shift-destroy"

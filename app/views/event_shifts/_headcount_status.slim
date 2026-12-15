@@ -1,0 +1,19 @@
+/ Headcount status for one time slot, e.g. "1 of 2 adults · 2 of 2 youth · needs 1 more adult".
+/ Renders nothing for slots without minimums. locals: shift
+- if shift.requires_headcount?
+  - counts = []
+  - counts << "#{shift.adult_headcount} of #{shift.min_headcount_adult} adults" if shift.min_headcount_adult.to_i.positive?
+  - counts << "#{shift.youth_headcount} of #{shift.min_headcount_youth} youth" if shift.min_headcount_youth.to_i.positive?
+  - needs = []
+  - needs << "#{shift.adults_needed} more #{shift.adults_needed == 1 ? 'adult' : 'adults'}" if shift.adults_needed.positive?
+  - needs << "#{shift.youth_needed} more youth" if shift.youth_needed.positive?
+
+  span.event-shift-headcount-status.text-sm
+    span.text-stone-500 = counts.join(" · ")
+    - if needs.any?
+      span.font-medium.text-amber-800.dark:text-amber-400
+        = " · needs #{needs.to_sentence}"
+    - else
+      span.font-medium.text-lime-700.dark:text-lime-400
+        i.fa-solid.fa-check.ml-1
+        span.sr-only minimum met
