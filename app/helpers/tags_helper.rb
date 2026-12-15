@@ -1,4 +1,12 @@
 module TagsHelper
+  # Tags to offer in a tag picker. Members get the unit's member tag list (Settings > Member
+  # Tags plus tags already in use); everything else gets the unit's existing tags.
+  def tag_names_for(taggable)
+    return current_unit.member_tag_names if taggable.is_a?(UnitMembership)
+
+    ActsAsTaggableOn::Tag.for_tenant(current_unit.id).map(&:name)
+  end
+
   def switch(object_name, method, options = {}, checked_value = "1", unchecked_value = "0")
     content_tag(:span, class: "switch-wrapper #{options[:class]}", style: options[:style]) do
       check_box(

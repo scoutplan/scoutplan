@@ -4,8 +4,8 @@
   h3.text-xs.text-paper-600.mb-2 = "Tags"
 
   .flex.flex-row.flex-wrap.items-center.gap-1.text-xs#tag_tag_field(data-controller="tag-field" data-tag-field-checkable-list-outlet="#tags_popup")
-    - ActsAsTaggableOn::Tag.for_tenant(current_unit.id).each do |tag|
-      = render partial: "tags/tag_label", locals: { tag_name: tag.name, visible: taggable.tags.include?(tag) }
+    - tag_names_for(taggable).each do |tag_name|
+      = render partial: "tags/tag_label", locals: { tag_name: tag_name, visible: taggable.tag_list.include?(tag_name) }
 
     details.relative#tags(data-event-edit-target="tagListWrapper" data-controller="dismissable" data-dismissable-popup-id-value="tags_popup")
       summary.cursor-pointer.list-none.text-paper-600.hover:text-paper-900.rounded.px-1.py-1

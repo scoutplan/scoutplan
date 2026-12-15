@@ -31,6 +31,12 @@
         i.fa-regular.fa-fw.fa-address-book.mr-2
         = "Address Book"
 
+      = link_to unit_member_tags_path(current_unit),
+                class: "block px-2 py-3 font-medium hover:bg-stone-100 dark:hover:bg-black",
+                data: { turbo_action: "advance" } do
+        i.fa-regular.fa-fw.fa-tags.mr-2
+        = "Member Tags"
+
       = link_to unit_automated_messages_path(current_unit),
                 class: "block px-2 py-3 font-medium hover:bg-stone-100 dark:hover:bg-black",
                 data: { turbo_action: "advance" } do

@@ -56,6 +56,7 @@ class Unit < ApplicationRecord
                                meeting_location: nil, meeting_address: nil }
     s.key :utilities, defaults: { fire_scheduled_tasks: false }
     s.key :documents, defaults: { home_layout: "[]" }
+    s.key :members, defaults: { tag_names: "[]" }
   end
 
   # Rendered HTML of the digest note, or nil when there isn't one. The digest job snapshots this
@@ -172,6 +173,26 @@ class Unit < ApplicationRecord
 
   def to_s
     name
+  end
+
+  # Member tags the unit keeps on its list (Settings > Member Tags), whether or not anyone has
+  # them yet, plus any tag already on a member. Sorted A-Z, ignoring case.
+  def member_tag_names
+    in_use = ActsAsTaggableOn::Tag.joins(:taggings)
+      .where(taggings: {taggable_type: "UnitMembership", tenant: id.to_s})
+      .distinct.pluck(:name)
+    (saved_member_tag_names | in_use).uniq(&:downcase).sort_by(&:downcase)
+  end
+
+  def saved_member_tag_names
+    JSON.parse(settings(:members).tag_names.presence || "[]")
+  rescue JSON::ParserError
+    []
+  end
+
+  def save_member_tag_names!(names)
+    cleaned = names.map { |name| name.to_s.squish }.compact_blank.uniq(&:downcase)
+    settings(:members).update!(tag_names: cleaned.sort_by(&:downcase).to_json)
   end
 
   # acts like .update, but for settings as defined at the top of the class
