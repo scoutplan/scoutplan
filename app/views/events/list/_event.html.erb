@@ -10,7 +10,7 @@
     column rendered outside it. %>
 <% presenter.event = event %>
 
-<li class="px-6 py-4 event border-l-5 flex flex-col md:flex-row gap-4 md:gap-0 justify-between hover:bg-stone-50 cursor-pointer"
+<li class="px-6 py-4 event border-l-5 flex flex-col md:flex-row gap-4 md:gap-0 justify-between cursor-pointer <%= event.draft? ? "bg-sky-50/60 hover:bg-sky-50 event-draft" : "hover:bg-stone-50" %>"
     style="border-left-color: <%= event.category.color %>"
     data-category-id="<%= event.event_category_id %>"
     data-controller="clickable-row"
@@ -42,6 +42,7 @@
     <h3 class="font-serif font-bold text-lg mb-1">
       <span class="<%= "line-through text-paper-500" if event.cancelled? %>"><%= event.title %></span>
       <%= render partial: "components/cancelled_badge" if event.cancelled? %>
+      <%= render partial: "components/draft_badge" if event.draft? %>
     </h3>
     
     <div class="flex gap-4">

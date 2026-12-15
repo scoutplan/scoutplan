@@ -12,21 +12,7 @@
     display: inline-block;
     width: 100%; }
 
-.event-draft .event-title:after {
-  content: "Draft";
-  font-size: 12px;
-  font-weight: bold;
-  text-transform: uppercase;
-  color: rgb(14, 165, 233);
-  margin-left: 0.75rem;
-  line-height: 1.0;
-  padding: 3px 6px;
-  border: 1px solid rgb(14, 165, 233);
-  border-radius: 5px;
-  text-align: center;
-  display: inline-block;
-  letter-spacing: 1px;
-}
+/* Draft events are marked by the components/draft_badge partial, rendered in each view. */
 
 .menu-glyph {
   display: inline-block;
