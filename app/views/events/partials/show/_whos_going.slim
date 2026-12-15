@@ -1,0 +1,42 @@
+/ Names of members going, for units that turn on "Who's Going" in Settings > Policies.
+/ Only confirmed (accepted) RSVPs are listed: a youth's own RSVP shows once a parent approves it,
+/ and declines and non-responses stay on the organizer-only Event Dashboard. Events with time
+/ slots list who's going under each slot; a member signed up for several slots appears in each.
+- return unless current_unit.show_attendees?
+- return unless current_member
+- return unless event.requires_rsvp?
+- return if event.cancelled?
+- rsvps = event.event_rsvps.accepted.includes(unit_membership: :user).to_a
+- by_name = ->(members) { members.sort_by { |m| [m.display_first_name.to_s.downcase, m.last_name.to_s.downcase] } }
+- slots = event.event_shifts.to_a
+- slot_ids = slots.map(&:id)
+- groups = slots.map { |slot| [slot.display_name, rsvps.select { |r| r.event_shift_ids.to_a.include?(slot.id) }] }
+- unslotted = slots.any? ? rsvps.select { |r| (r.event_shift_ids.to_a & slot_ids).empty? } : rsvps
+- groups << [(slots.any? ? "No time slot picked" : nil), unslotted] if unslotted.any? || slots.empty?
+
+article#whos_going.p-4.bg-stone-100.border.border-stone-200.rounded
+  header.mb-3
+    h3.font-bold
+      i.fa-light.fa-users.fa-fw.mr-2
+      = "Who's Going"
+      span.ml-1.text-stone-500.font-normal = "(#{rsvps.size})"
+
+  - if rsvps.empty?
+    p.text-sm.text-stone-500 No one has said they're going yet.
+  - else
+    - groups.each do |slot_label, slot_rsvps|
+      section.whos-going-group.mb-3(class="#{'border-t border-stone-300 pt-2 first:border-t-0 first:pt-0' if slot_label}")
+        - if slot_label
+          h4.text-sm.font-semibold.mb-1 = slot_label
+          - if slot_rsvps.empty?
+            p.text-sm.text-stone-500 No one yet.
+
+        - adults, youth = slot_rsvps.map(&:unit_membership).partition(&:adult?)
+        - [["Adults", adults], ["Youth", youth]].each do |label, members|
+          - next if members.empty?
+          .mb-2
+            h5.text-xs.font-bold.uppercase.tracking-wider.text-stone-500.mb-1
+              = "#{label} (#{members.size})"
+            ul.text-sm
+              - by_name.(members).each do |member|
+                li = member.short_display_name

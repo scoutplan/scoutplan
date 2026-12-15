@@ -1,2 +1,3 @@
 = turbo_stream.append :existing_event_shifts do
-  = render partial: "event_shifts/event_shift", locals: { event_shift: @event_shift, event_shift_counter: @event_shift_counter }
+  = render partial: "event_shifts/event_shift",
+           locals: { event_shift: @event_shift, event_shift_counter: @event_shift_counter, show_headcount: @show_headcount }

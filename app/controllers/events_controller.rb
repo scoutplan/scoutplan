@@ -420,7 +420,8 @@ class EventsController < UnitContextController
                                       event_organizer_unit_membership_ids: [],
                                       event_locations_attributes: [:id, :location_type, :location_id, :event_id, :url, :_destroy],
                                       event_organizers_attributes: [:unit_membership_id],
-                                      event_shifts_attributes: [:id, :name, :_destroy])
+                                      event_shifts_attributes: [:id, :name, :starts_at, :ends_at,
+                                                                :min_headcount_adult, :min_headcount_youth, :_destroy])
 
     p[:tag_list] ||= []
     p[:packing_list_ids] = p[:packing_list_ids].reject(&:blank?) if p[:packing_list_ids].present?

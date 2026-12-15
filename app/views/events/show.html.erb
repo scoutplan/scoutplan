@@ -7,6 +7,7 @@
     own guard here, which would drift the moment one is added. %>
 <% rail = capture do %>
   <%= render partial: "events/partials/show/rsvp", locals: { event: @event } %>
+  <%= render partial: "events/partials/show/whos_going", locals: { event: @event } %>
   <%= render partial: "events/partials/show/costs" %>
   <%= render partial: "events/partials/show/organize", locals: { event: @event } %>
   <%= render partial: "events/partials/show/contact" %>
@@ -20,6 +21,7 @@
       readable measure instead of running the full width %>
   <div class="grow <%= "max-w-3xl" unless rail_present %>">
     <%= render partial: "events/show/header", locals: { event: @event } %>
+    <%= render partial: "events/partials/show/time_slots", locals: { event: @event } %>
 
     <%= render partial: "events/partials/show/description" %>
     <%= render partial: "events/partials/show/locations", locals: { event: @event } %>
