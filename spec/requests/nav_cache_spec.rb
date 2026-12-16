@@ -50,4 +50,45 @@ describe "sidebar caching", type: :request do
     sidebar = response.body[%r{<nav class="text-brand-700.*?</nav>}m]
     expect(sidebar).to include("Troop 1234 Renamed")
   end
+
+  describe "what comes from the user rather than this unit" do
+    let(:other_unit) { FactoryBot.create(:unit, name: "Crew 77") }
+
+    # the whole sidebar, "Switch units" included, which nests a nav of its own
+    def sidebar
+      get "/u/#{unit.to_param}/schedule/list"
+      response.body[%r{<nav class="text-brand-700.*</nav>}m]
+    end
+
+    it "follows a change of the member's own name" do
+      sidebar
+      admin.user.update!(first_name: "Zebulon", nickname: nil)
+
+      expect(sidebar).to include("Zebulon")
+    end
+
+    it "offers Switch units once the member joins a second unit" do
+      sidebar
+      FactoryBot.create(:member, unit: other_unit, user: admin.user)
+
+      expect(sidebar).to include("Crew 77")
+    end
+
+    it "drops a unit the member has left from Switch units" do
+      membership = FactoryBot.create(:member, unit: other_unit, user: admin.user)
+      expect(sidebar).to include("Crew 77")
+
+      membership.destroy!
+
+      expect(sidebar).not_to include("Crew 77")
+    end
+
+    it "follows a change of another unit's name in Switch units" do
+      FactoryBot.create(:member, unit: other_unit, user: admin.user)
+      sidebar
+      other_unit.update!(name: "Crew 88")
+
+      expect(sidebar).to include("Crew 88")
+    end
+  end
 end
