@@ -32,8 +32,9 @@ article#rsvp_section.p-4.bg-stone-100.border.border-stone-200.rounded
           td.pb-2(colspan="2")
             - rsvp.event_shift_ids&.each do |shift_id|
               - shift = event.shifts.find_by(id: shift_id)
+              - next unless shift
               .inline-block.px-2.py-1.mr-1.mb-1.bg-sky-200.text-sky-900.rounded.text-xs.font-medium
-                = shift.name
+                = shift.display_name
 
   - if event.rsvp_open? && policy(event).rsvp?
     - details_tag_attributes[:open] = "" if params[:variation] == "rsvp"

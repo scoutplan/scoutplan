@@ -20,6 +20,13 @@ header.mb-6.mt-4
              { label: t(".buttons.public_calendar"), checked: current_unit.public_calendar? },
              "true", "false")  
 
+  article.pb-8
+    h3.font-bold.mb-1 = t(".titles.show_attendees")
+    p.mb-2 When enabled, members see the names of everyone who is going to an event, on the event page. Declines and non-responses stay visible only to admins and event organizers.
+    = switch("unit", "show_attendees",
+             { label: t(".buttons.show_attendees"), checked: current_unit.show_attendees? },
+             "true", "false")
+
 
   footer.py-4
     = f.submit t("settings.buttons.save"),

@@ -848,10 +848,12 @@ en:
       buttons:
         allow_youth_rsvps: "Allow youth members to tentatively RSVP for events"
         public_calendar: "Allow public calendar access"
+        show_attendees: "Show members who's going"
 
       titles:
         allow_youth_rsvps: "Allow Youth RSVPs"
         public_calendar: "Public Calendar Access"
+        show_attendees: "Who's Going"
 
     titles:
       unit_profile:   "Edit your unit information"
