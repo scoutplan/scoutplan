@@ -211,7 +211,7 @@
 
 
           // TAGS
-          = render partial: "tags/tag_section", locals: { taggable: @target_membership }
+          = render partial: "tags/tag_section", locals: { taggable: @target_membership, variant: :sidebar }
           
       section.w-full.md:w-3/4.p-6.flex.flex-col.divide-y.divide-stone-200.text-sm.text-stone-600.rounded-r-lg.h-full
         = f.fields_for :user do |u|
