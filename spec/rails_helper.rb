@@ -63,4 +63,10 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
+
+  # A Timecop.freeze without a block, or without its own Timecop.return, would
+  # otherwise hold the clock for every example after it: records saved later
+  # then keep their updated_at, and anything keyed on it, such as a cache, goes
+  # stale only in a full run.
+  config.after { Timecop.return }
 end
