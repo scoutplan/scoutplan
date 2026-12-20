@@ -5,7 +5,7 @@ css:
 - taggable_type = taggable.class.name.underscore
 
 // TAGS POPUP
-#tags_popup.absolute.bg-white.text-sm.w-72.-ml-16.border.rounded-lg.drop-shadow-overhead.pt-2.mt-1.z-10(data-popper-placement="bottom-start" data-controller="searchable-list checkable-list" data-checkable-list-tag-field-outlet="#tag_tag_field" data-searchable-list-new-value-url-value="#{unit_tags_path(current_unit)}" data-searchable-list-taggable-type-value="#{taggable_type}")
+#tags_popup.absolute.bg-white.text-sm.w-72.border.rounded-lg.drop-shadow-overhead.pt-2.mt-1.z-10(class="max-w-[calc(100vw-1rem)]" data-popper-placement="bottom-start" data-controller="searchable-list checkable-list" data-checkable-list-tag-field-outlet="#tag_tag_field" data-searchable-list-new-value-url-value="#{unit_tags_path(current_unit)}" data-searchable-list-taggable-type-value="#{taggable_type}")
   .px-2
     = search_field :tag_search,
         nil,

@@ -1,7 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
 import { get, post, destroy } from "@rails/request.js"
-import { computePosition } from "https://cdn.jsdelivr.net/npm/@floating-ui/dom@1.6.10/+esm"
 
 export default class extends Controller {
   static targets = [ "deleteform", "fileinput", "privatefileinput", "documentLibraryIds", "startsAtDate", "endsAtDate", "rsvpClosesAt", "repeatsUntilSelect",
@@ -13,22 +12,6 @@ export default class extends Controller {
 
   connect() {
     this.populateRepeatUntilSelectOptions();
-
-    const tagsButton = document.querySelector("details#tags");
-    const tagsPopup = document.querySelector("#tags_popup");
-
-    computePosition(tagsButton, tagsPopup, { placement: "bottom-start" }).then(({x, y}) => {
-      tagsPopup.style.left = `${x}px`;
-      tagsPopup.style.top = `${y}px`;
-    });
-
-    const organizersButton = document.querySelector("details#organizers");
-    const organizersPopup = document.querySelector("#organizers_popup");
-
-    computePosition(organizersButton, organizersPopup, { placement: "bottom-start" }).then(({x, y}) => {
-      organizersPopup.style.left = `${x}px`;
-      organizersPopup.style.top = `${y}px`;
-    });
 
     this.titleTarget.focus();
   }

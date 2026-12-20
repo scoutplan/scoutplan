@@ -141,7 +141,7 @@
           = "Add another location"
 
       / STEP ONE: what kind of location is this?
-      nav.absolute.right-0.z-30.mt-1.w-56.bg-white.border.border-paper-400.rounded-lg.drop-shadow-overhead.text-sm.py-1(data-location-rail-target="chooser")
+      nav.absolute.left-0.z-30.mt-1.w-56.bg-white.border.border-paper-400.rounded-lg.drop-shadow-overhead.text-sm.py-1(data-location-rail-target="chooser" data-dismissable-target="floating")
         / same glyph as the chip below, so the chooser and the value agree
         - types.each do |location_type|
           - taken = assigned[location_type]
