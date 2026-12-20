@@ -1,5 +1,10 @@
 = turbo_frame_tag "main" do
   .max-w-xl.mx-auto
+    / reached from Unit Setup, like the address book and event categories; shown
+    / only to those who can open Unit Setup
+    - if policy(current_unit).edit?
+      = render partial: "settings/back_to_settings"
+
     header.flex.flex-row.justify-between.py-4
       h1.font-bold.text-3xl
         = t("packing_lists.titles.index")
