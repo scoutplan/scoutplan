@@ -12,6 +12,7 @@ class UnitMembershipsController < UnitContextController
       {parent_relationships: {parent_unit_membership: :user}},
       {child_relationships: {child_unit_membership: :user}}
     ).order("users.last_name, users.first_name ASC")
+    load_tag_filters
     @page_title = current_unit.name, t("members.titles.index", unit_name: "")
     @membership = current_unit.memberships.build
     @membership.build_user
@@ -118,6 +119,21 @@ class UnitMembershipsController < UnitContextController
   end
 
   private
+
+  # Members page tag controls: ?tag=Name shows only members with that tag, and ?group=tag lists
+  # members under each tag instead of A-Z. Counts come from the members already loaded.
+  def load_tag_filters
+    @tag_counts = @current_unit_memberships.reject(&:status_inactive?)
+      .flat_map { |member| member.tags.map(&:name) }.tally
+    @unit_tag_names = @current_unit_memberships.flat_map { |member| member.tags.map(&:name) }.uniq.sort_by(&:downcase)
+    @tag_filter = @unit_tag_names.find { |name| name.casecmp?(params[:tag].to_s) }
+    @group_by_tag = params[:group] == "tag"
+    return unless @tag_filter
+
+    @current_unit_memberships = @current_unit_memberships.select do |member|
+      member.tags.any? { |tag| tag.name == @tag_filter }
+    end
+  end
 
   def load_family_members
     scope = current_unit.unit_memberships.excluding_inactive.joins(:user)

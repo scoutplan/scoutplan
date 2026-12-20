@@ -65,11 +65,20 @@
           </div>
         </div>
       </div>
+      <%= render partial: "unit_memberships/index/tag_filters" %>
     </header>
 
+    <%# Sections are A-Z by last name, or one per tag when grouping by tag (a member with
+        several tags appears under each). %>
+    <% sections = if @group_by_tag
+         tagged = @unit_tag_names.map { |name| [name, @current_unit_memberships.select { |m| m.tags.any? { |t| t.name == name } }] }
+         tagged + [["No tag", @current_unit_memberships.select { |m| m.tags.empty? }]]
+       else
+         ("A".."Z").map { |letter| [letter, @current_unit_memberships.select { |m| m.last_name.first.downcase == letter.downcase }] }
+       end %>
+
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
-      <% ("A".."Z").each do |letter| %>
-        <% members = @current_unit_memberships.select { |m| m.last_name.first.downcase == letter.downcase } %>
+      <% sections.each do |letter, members| %>
         <% next if members.empty? %>
         <section class="member-index mb-4">
           <div class="relative block h-12">
