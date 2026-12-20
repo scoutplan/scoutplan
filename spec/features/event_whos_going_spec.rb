@@ -42,10 +42,11 @@ describe "Who's Going on the event page", type: :feature do
       visit unit_event_path(unit, event)
 
       within("#whos_going") do
-        expect(page).to have_content("Adults (1)")
+        expect(page).to have_css("h5", text: "Adults 1")
         expect(page).to have_content("Ada L.")
-        expect(page).to have_content("Youth (1)")
+        expect(page).to have_css("h5", text: "Youth 1")
         expect(page).to have_content("Sam S.")
+        expect(all("h5").map(&:text)).to eq(["Youth 1", "Adults 1"])
       end
     end
 
